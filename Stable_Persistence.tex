@@ -1,0 +1,644 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ph}{\varphi}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\del}{\delta}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\indp}{\perp\!\!\!\perp}
+\hypersetup{pdftitle={First passage under stable limits and near-unit autoregression},pdfauthor={Zhouding Liu}}
+\title[First passage under stable limits]{First passage under stable limits\\ and near-unit autoregression}
+\subjclass[2020]{Primary 60G50, 60G52. Secondary 60F17, 60G18, 60J05}
+\keywords{Persistence, stable meander, triangular array, first passage, autoregression, dense sampling, weighted random walk}
+\begin{document}
+\begin{abstract}
+We prove both sharp persistence conjectures of Mendon\c ca and Smii.
+For an autoregression with coefficient $a$ tending to one, the exponential
+rate of survival above zero is asymptotic to
+$\alpha(1-\rho)\log(1/a)$ whenever the innovations are in the domain
+of attraction, without centering, of a strictly stable law of index
+$\alpha$ and positivity parameter $\rho$. We give a joint asymptotic
+as the horizon diverges and the coefficient tends to one at arbitrary
+relative speeds. The general result concerns triangular arrays of
+independent increments. Stable convergence of the normalized sums along
+every growing prefix, together with a moment bound of order
+$\alpha(1-\rho)$, determines the logarithmic survival probability.
+A higher moment gives a ratio limit and convergence to the stable
+meander. Two examples show why the moment thresholds differ.
+\end{abstract}
+\maketitle
+
+\section{The autoregressive problem}
+
+Let $\xi_1,\xi_2,\ldots$ be i.i.d.\ real random variables and suppose that
+for positive $b_n$,
+\begin{equation}\label{doa}
+ \frac{\xi_1+\cdots+\xi_n}{b_n}\ \Longrightarrow\ L_1 ,
+\end{equation}
+where $L$ is a nondegenerate strictly $\alpha$-stable L\'evy process,
+$0<\alpha\le2$. Write
+\[
+ \rho=\Pp(L_1>0)\in(0,1),\qquad p=\alpha(1-\rho).
+\]
+No centering is made in \eqref{doa}. In particular $p<\alpha$.
+Let $\M$ be the meander of $L$ of length one, defined in
+\eqref{meander} below. For $0<a<1$ consider
+\[
+ X_0=x,\qquad X_j=aX_{j-1}+\xi_j,\qquad
+ Q_n=\Pp_x\{X_j>u,\ 1\le j\le n\},
+\]
+where $x\ge u$ and the threshold $u$ are fixed. Put $h=\log(1/a)$ and
+\begin{equation}\label{clocks}
+ T_n=\sum_{i=0}^{n-1}a^{-\alpha i},\qquad
+ m_n=\sum_{i=0}^{n-1}a^{\alpha i}=a^{\alpha(n-1)}T_n.
+\end{equation}
+
+\begin{theorem}\label{ar}
+For each fixed $x\ge u$ and all $a$ sufficiently close to one, the
+limit $\Lambda(a)=-\lim_{n\to\infty}n^{-1}\log Q_n$ exists and equals
+the rate from $x=u$. Moreover,
+\begin{equation}\label{rate}
+ \lim_{a\uparrow1}\frac{\Lambda(a)}{\log(1/a)}=p .
+\end{equation}
+For any joint limit $n\to\infty$, $a\uparrow1$,
+\begin{align}
+ -\log Q_n &\sim (1-\rho)\log T_n
+       \sim (1-\rho)\log(n\wedge h^{-1})+pnh ,               \label{two}\\
+ \Lw\big(X_n/b_{\lfloor m_n\rfloor}\mid X_j>u,\ 1\le j\le n\big)
+      &\Longrightarrow \Lw(\M_1).                            \label{end}
+\end{align}
+If $l\ge n$ and $T_l/T_n\to v<\infty$ in the same limit, then
+$Q_l/Q_n\to v^{-(1-\rho)}$.
+\end{theorem}
+
+For strictly stable innovations and $u=0$, \eqref{rate} proves
+Conjectures~6.1 and 6.2 of Mendon\c ca and Smii \cite{MS}. They found
+the order of the rate and reduced the sharp constant to a dense-sampling
+question. The Lamperti process $R_t=e^{-t/\alpha}L_{e^t}$ is stationary,
+and its mesh-$s$ skeleton has autoregressive coefficient $e^{-s/\alpha}$.
+The conjectures say that its sampled rate per unit time tends to
+$1-\rho$, the continuously observed rate. A jump across zero followed
+by a return before the next observation is invisible to the skeleton.
+We compare entire intervals on which
+the typical size of the sum grows by a fixed factor. The key estimate
+controls the height reached on the previous interval given survival.
+
+For example, if $nh\to\infty$, then for every fixed $t\ge0$,
+\[
+ \frac{Q_{n+\lfloor t/h\rfloor}}{Q_n}\longrightarrow e^{-pt}.
+\]
+Formula \eqref{two} retains the cost of reaching the scale $1/h$ even
+when this cost is comparable to the cost of subsequent survival.
+The theorem allows atoms and infinite variance.
+
+Rewriting the autoregression as a weighted sum leads to a more general
+first-passage problem. Aurzada and Baumgarten \cite{AB} studied
+polynomial and exponential weights. Denisov, Sakhanenko and Wachtel
+proved first-passage and meander results for independent increments
+under a Lindeberg condition \cite{DSW}, for i.i.d.\ asymptotically
+stable walks \cite{stable}, and first-passage estimates for bounded
+triangular arrays \cite{array}. We allow the increments to vary within
+and between rows. Our large-time hypotheses involve only the unconditioned
+sums, their scale, the boundary and one moment.
+
+\section{A first-passage principle}
+
+In row $N$ let $S_k=\sum_{i=1}^k Z_i$, $0\le k\le N$, where the
+$Z_i$ are independent real variables. Row indices are suppressed.
+Take deterministic $0=B_0<B_1<\cdots<B_N$ and boundaries $g_k$.
+Let
+\[
+ A_k=\{S_j>g_j,\ 1\le j\le k\},\qquad P_k=\Pp(A_k).
+\]
+We call a limit valid along growing prefixes if it holds whenever
+$N\to\infty$ and $k=k(N)\le N$ tends to infinity, also on subsequences.
+Assume that for each fixed $k$, $\sup_{N\ge k}B_k<\infty$ and
+$\liminf_{N\to\infty}P_k>0$. Along growing prefixes assume
+\begin{equation}\label{prefix}
+ B_k\to\infty,\qquad B_{k-1}/B_k\to1,\qquad
+ g_k/B_k\to0,\qquad S_k/B_k\Longrightarrow L_1 .
+\end{equation}
+For $q>0$ the moment condition is
+\begin{equation}\label{moment}
+ C_q:=\sup_{N,\ 1\le k\le N}\E|S_k/B_k|^q<\infty .
+\end{equation}
+Put $t_{j,k}=(B_j/B_k)^\alpha$ and let $Y_k$ be the right-continuous
+step function on $[0,1]$ with value $S_j/B_k$ at time $t_{j,k}$,
+constant until the next such time. We use the Skorokhod $J_1$ topology.
+
+\begin{theorem}\label{general}
+Under \eqref{prefix} and the fixed-prefix assumptions, if
+\eqref{moment} holds for $q=p$, then along growing prefixes
+\begin{equation}\label{log}
+ -\log P_k\sim p\log B_k .
+\end{equation}
+If \eqref{moment} holds for some $q>p$, then also
+\begin{align}
+ \Lw(Y_k\mid A_k)&\Longrightarrow\Lw(\M),                  \label{inv}\\
+ \frac{P_l}{P_k}&\longrightarrow r^{-p}
+ \qquad\text{if } k\le l\le N,\quad B_l/B_k\to r<\infty . \label{ratio}
+\end{align}
+The results hold with weak inequalities throughout the definition of
+$A_k$, under the corresponding fixed-prefix assumption.
+\end{theorem}
+
+We recall two facts about the unconditioned stable process. With
+$F(z)=\Pp\{-\inf_{0\le t\le1}L_t\le z\}$ for $z\ge0$, $F$ is continuous,
+$F(0)=0$, and
+\begin{equation}\label{exit}
+ F(z)\sim c_* z^p\qquad(z\downarrow0),\quad 0<c_*<\infty .
+\end{equation}
+This is the stable supremum asymptotic applied to $-L$
+\cite[(4)]{DS}, including the spectrally one-sided cases. For Brownian
+motion use reflection. The meander satisfies \cite[Section 3]{CC}
+\begin{equation}\label{meander}
+ \Lw\left((z+L_t)_{0\le t\le1}\ \middle|\ \inf_{[0,1]}(z+L)>0\right)
+   \Longrightarrow\Lw(\M)\qquad(z\downarrow0).
+\end{equation}
+In particular $\M_0=0$ and $\M_1>0$ almost surely. The latter also
+follows from the post-minimum representation of the meander and
+regularity of zero for both half-lines.
+
+\section{Proof for independent increments}
+
+\subsection{One interval}
+We record the unconditioned approximation and a lower bound for continuing
+from a surviving prefix. Statements about limits below are always along
+growing prefixes.
+
+\begin{lemma}\label{block}
+Under the assumptions of Theorem~\ref{general} we have $Y_l\Rightarrow L$.
+Suppose $k\le l$ and $B_l/B_k\to R>1$. Let $U_{kl}$ be the step path
+which is zero up to $t_{k,l}$ and has values $(S_j-S_k)/B_l$
+at $t_{j,l}$ for $k<j\le l$. Then
+\[
+ U_{kl}\Longrightarrow \big(L_{(t-R^{-\alpha})_+}\big)_{0\le t\le1}.
+\]
+Starting the interval at $S_k=z B_k$, its probability of survival
+through $l$ tends to
+\begin{equation}\label{FR}
+ F_R(z)=F\left(z_+/(R^\alpha-1)^{1/\alpha}\right).
+\end{equation}
+The convergence is uniform on compact sets of $z$. Consequently, with
+$c>0$ independent of $R\ge2$,
+\begin{equation}\label{lower}
+ \liminf P_l/P_k\ge c R^{-p}\quad\text{whenever }P_k>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mesh of the times $t_{j,l}$ tends to zero, by \eqref{prefix} for
+large $j$ and boundedness of the fixed initial scales. Whenever
+$t_{j,l}\to t$, the normalized sum $S_j/B_l$ converges in law to $L_t$,
+by \eqref{prefix} and scaling for growing $j$, and by \eqref{moment}
+for bounded $j$ at $t=0$. Here and in this lemma it suffices to have
+tight normalized sums at each fixed index, as guaranteed by
+\eqref{moment}. For $i\le j$ with $t_{i,l}\to s$, division of the two
+characteristic functions gives convergence of $(S_j-S_i)/B_l$ to
+$L_{t-s}$, since the limiting characteristic functions never vanish.
+This proves convergence of all finite-dimensional laws. It also gives
+convergence to zero in probability of increments over intervals of
+vanishing length, uniformly over their deterministic locations by the
+subsequence criterion. Independent increments give the same bound after
+a bounded stopping time for each deterministic time lag, first for
+finite-valued stopping times by conditioning, then by approximation
+from above and right continuity. Extend the paths constantly after one.
+Aldous' tightness criterion now proves the first assertion. The same
+argument applies to $U_{kl}$.
+
+The boundary from $k+1$ through $l$ divided by $B_l$ tends uniformly to zero.
+For any $z_l\to z$ apply convergence of the infimum, using the continuity
+of $F$. Excluding the initial instant makes no difference since the
+first increment divided by $B_l$ tends to zero in probability. This gives
+\eqref{FR} and its compact uniformity. Finally, $A_k$ and
+$\{S_k\ge B_k\}$ are increasing events of independent variables. Thus
+$\Pp(S_k\ge B_k\mid A_k)\ge\Pp(S_k\ge B_k)\to\Pp(L_1\ge1)>0$
+by positive association. Monotonicity in the starting point and
+\eqref{exit} prove \eqref{lower}. The block argument below gives
+eventual positivity of the denominators.
+\end{proof}
+
+More explicitly, the lower estimate before division is
+$P_l\ge P_k\,\Pp(S_k\ge B_k)$ times the probability of survival from
+$B_k$ on the interval. For any fixed $R\ge2$ and every large $l$ choose
+\[
+ k=k(l)=\max\{j<l:B_j\le B_l/R\}.
+\]
+Then $k$ grows and $B_l/B_k\to R$ by \eqref{prefix}. Indeed every
+fixed scale is bounded and $B_{k+1}/B_k\to1$ once $k$ grows.
+Hence $P_l\ge c' R^{-p}P_k$ uniformly for all sufficiently large $l$
+in all sufficiently large rows, with $c'>0$ independent of $R$.
+Recursing to a fixed initial range proves positivity. There are at most
+$\log B_l/\log R+O_R(1)$ steps until that range is reached, since each
+step reduces the scale by at least $R$ and the scale at the last large
+index is bounded below by one. It follows that
+\begin{equation}\label{limsup}
+ \limsup\frac{-\log P_l}{\log B_l}\le p
+\end{equation}
+by sending $R\to\infty$.
+
+\subsection{The critical moment}
+For $z>0$ and $t>0$ we have
+\begin{equation}\label{harm}
+ \E\left[(z+L_t)_+^p\ind_{\{\inf_{[0,t]}(z+L)>0\}}\right]\le z^p .
+\end{equation}
+Indeed the Markov property expresses $F(z/(T+t)^{1/\alpha})$ as the
+expectation on survival up to $t$ of $F((z+L_t)/T^{1/\alpha})$.
+Multiply by $T^{p/\alpha}$ and apply \eqref{exit} and Fatou's lemma.
+
+Assume \eqref{moment} with $q=p$. Fix $0<s<p$ and put
+$W(z)=1+(z_+)^s$. For $k=k(l)$ as above, let $K_{kl}W(z)$ denote
+the expectation of $W(S_l/B_l)$ on survival from $k+1$ through $l$,
+starting from $S_k=zB_k$. We claim that for fixed $R\ge2$, eventually
+\begin{equation}\label{weight}
+ K_{kl}W(z)\le C_s R^{-s} W(z)\qquad(z\in\R),
+\end{equation}
+where $C_s$ is independent of $R$. By Lemma~\ref{block} and uniform
+integrability from \eqref{moment}, for bounded convergent starting
+arguments the limit is the killed expectation for $L$ started at
+$z/R$ and run for time $1-R^{-\alpha}$. It vanishes for $z\le0$.
+For $z>0$ its constant term is at most $C(z/R)^s$ by
+\eqref{exit} and \eqref{FR}, and the power term is at most
+$(z/R)^s$ by \eqref{harm} and Jensen's inequality. This proves the
+estimate on each fixed compact interval with an enlarged constant.
+For $z\ge R$ use the unconditional bound $C_s(1+(z/R)^s)$ from
+\eqref{moment} and the triangle inequality for powers. For $z<0$
+use monotonicity and the estimate at zero. This proves \eqref{weight}.
+
+Iterate \eqref{weight} for $\E[W(S_l/B_l)\ind_{A_l}]$. Each scale
+ratio is at most $2R$ while the recursion is used, by increasing the
+fixed cutoff. The terminal scales in the initial range are bounded
+above, and their unconditional expectations of $W$ are uniformly bounded.
+Thus there are at least $\log B_l/\log(2R)-O_R(1)$ factors.
+For $R$ sufficiently large,
+\[
+ \liminf\frac{-\log P_l}{\log B_l}
+ \ge \frac{s\log R-\log C_s}{\log(2R)}.
+\]
+Let $R\to\infty$ and $s\uparrow p$. Together with \eqref{limsup} this
+proves \eqref{log}.
+
+\subsection{Conditioning and the early path}
+
+Now take $q>p$ in \eqref{moment}. We first prove that for all sufficiently
+large rows,
+\begin{equation}\label{maxmom}
+ \sup_{l\le N}\E\left[\max_{j\le l}|S_j/B_l|^q\ \middle|\ A_l\right]
+ \le C .
+\end{equation}
+The unconditional bound follows from \eqref{moment}. In fact for large
+$u$ the probability of $|S_l-S_j|>uB_l/2$ is at most $1/2$ for each
+$j\le l$. Conditioning on the first $j$ with $|S_j|>uB_l$ gives
+$\Pp(\max_{j\le l}|S_j|>uB_l)\le2\Pp(|S_l|>uB_l/2)$. Integrate in $u$.
+
+Write $D_l$ for the conditional moment in \eqref{maxmom}. For fixed
+large $R$ choose $k=k(l)$ and drop the survival constraint after $k$
+in the numerator. The maximum is bounded by the earlier maximum plus
+$\max_{k<j\le l}|S_j-S_k|$, which is independent of $A_k$ and has
+$q$-moment at most $C B_l^q$ by the unconditional bound. Therefore
+\[
+ D_l\le C\frac{P_k}{P_l}(R^{-q}D_k+1)
+       \le C'R^{p-q}D_k+C'R^p.
+\]
+Choose $R$ making the first coefficient less than $1/2$. Iteration
+to the fixed initial range, where the probabilities are bounded below,
+gives \eqref{maxmom}. In particular for each fixed $R\ge2$ and $\eta>0$,
+\begin{equation}\label{erase}
+ \limsup\Pp\left(\max_{j\le k(l)}|S_j|>\eta B_l\mid A_l\right)
+      \le C\eta^{-q} R^{p-q}
+\end{equation}
+by \eqref{lower}, with $C$ independent of $R$.
+
+
+\subsection{Meander and ratio limits}
+
+Replace $Y_l$ up to $t_{k,l}$ by its value there and call the resulting
+path $\widetilde Y_l$. For fixed $R\ge2$, pass to a subsequence along
+which $\Lw(S_k/B_k\mid A_k)$ converges to a law $\pi_R$. This is
+possible by \eqref{maxmom}. The limit is supported on $[0,\infty)$
+by \eqref{prefix}, and $\int z^q\pi_R(\dd z)\le C$ uniformly in $R$.
+By independence and Lemma~\ref{block}, on this subsequence for every
+bounded continuous functional $f$ on $\D[0,1]$,
+\begin{equation}\label{mix}
+ \E[f(\widetilde Y_l)\mid A_l]\longrightarrow
+ \frac{\displaystyle\int \E[f(V_{R,z})\ind_{\{\inf V_{R,z}>0\}}]
+                    \,\pi_R(\dd z)}
+      {\displaystyle\int F_R(z)\,\pi_R(\dd z)},\qquad
+ V_{R,z}(t)=z/R+L_{(t-R^{-\alpha})_+}.
+\end{equation}
+Indeed, given $A_k$, the future increments retain their original law.
+Joint convergence of the starting height and the increment path gives
+the numerator before normalization since the infimum has no atom at
+zero for any $z\ge0$. The denominator is the limit of $P_l/P_k$ and is
+at least $cR^{-p}$ by \eqref{lower}.
+
+The right side of \eqref{mix} is a mixture of conditional path laws.
+The weight assigned to $z>K$ is bounded by $C K^{p-q}$, by
+$F_R(z)\le C(z/R)^p$. For $0<z\le K$, conditioning $V_{R,z}$ to stay
+positive gives the stable process of \eqref{meander} started at
+$z/(R^\alpha-1)^{1/\alpha}$, rescaled in space by
+$(1-R^{-\alpha})^{1/\alpha}$ and in time to $[R^{-\alpha},1]$, with
+its initial value held constant before then. These laws tend to
+$\Lw(\M)$ uniformly for $0<z\le K$ as $R\to\infty$, by \eqref{meander}
+along every such sequence of starting points. The vanishing initial
+constant segment preserves $J_1$ convergence by right continuity at
+zero. This identifies the limit of all the mixtures independently
+of the subsequences chosen for each $R$. For bounded Lipschitz tests
+\eqref{erase} allows the original path to replace $\widetilde Y_l$,
+first letting $R\to\infty$ and then $\eta\downarrow0$. This proves
+\eqref{inv}.
+
+For $B_l/B_k\to r>1$, condition on $A_k$ and apply \eqref{inv} and
+Lemma~\ref{block}. The limit of $P_l/P_k$ is $\E F_r(\M_1)$.
+By the Markov property at time one and \eqref{meander},
+\[
+ \E F_r(\M_1)=\lim_{z\downarrow0}
+       \frac{F(z/r)}{F(z)}=r^{-p}.
+\]
+For $r=1$ the future fluctuations divided by $B_l$ tend uniformly
+to zero in probability by the proof of Lemma~\ref{block} with
+$R=1$. The limiting initial height is strictly positive, so the ratio
+tends to one. All arguments are unchanged for weak inequalities since
+the limiting infima have continuous distributions.
+This proves Theorem~\ref{general}.
+
+\section{Weighted walks}
+
+We verify the hypotheses for arbitrary positive deterministic weights
+$w_j$ multiplying i.i.d.\ innovations satisfying \eqref{doa}.
+Let $\ph$ be the characteristic function of $\xi_1$, and
+$\E e^{\ii tL_1}=\exp(-\Psi(t))$, with the continuous exponent at zero.
+There is a continuous strictly increasing function $G:[0,\infty)\to
+[0,\infty)$, unbounded with $G(0)=0$ and regularly varying at zero
+with index $\alpha$, such that
+\begin{equation}\label{char}
+ \frac{-\log\ph(ut)}{G(u)}\longrightarrow\Psi(t)\quad(u\downarrow0),
+ \qquad nG(1/b_n)\to1 .
+\end{equation}
+Here the logarithm is taken near one. To see this, \eqref{doa} gives
+$n[-\log\ph(t/b_n)]\to\Psi(t)$ locally uniformly, by convergence of
+characteristic functions and continuity of the logarithm along the
+real parameter, starting at zero. The norming constants diverge and
+$b_{n+1}/b_n\to1$ by convergence of types. Indeed a bounded subsequence
+of norming constants would give tight unscaled sums on a subsequence,
+impossible since $|\ph(t)|^n\to0$ for all sufficiently small nonzero
+$t$. Comparing $1/u$ with successive $b_n$ at the first crossing
+shows that $G_0(u)=-\log|\ph(u)|/\operatorname{Re}\Psi(1)$ is regularly
+varying of index $\alpha$ at zero and gives \eqref{char}. Take
+$G(u)=\alpha\int_0^u G_0(v)\,\dd v/v$ near zero, equivalent to $G_0$
+by Karamata's theorem, and extend increasingly. This also shows that
+$b_n$ varies regularly with index $1/\alpha$.
+
+\begin{proposition}\label{weighted}
+Define $B_k$ by
+\begin{equation}\label{B}
+ \sum_{i=1}^k G(w_i/B_k)=1 .
+\end{equation}
+Suppose the weights, possibly depending on the row, satisfy
+$w_1=1$, are bounded above for each fixed index and obey
+\[
+ \max_{i\le k} w_i/B_k\longrightarrow0
+ \quad\text{along growing prefixes}.
+\]
+Then $S_k=\sum_{i=1}^k w_i\xi_i$ satisfies the scale and distribution
+conditions of \eqref{prefix} and \eqref{moment} for every $0<q<\alpha$.
+In particular Theorem~\ref{general} applies to the zero boundary.
+\end{proposition}
+\begin{proof}
+Existence, strict increase of the scales and boundedness at fixed
+indices follow from \eqref{B}. Since $w_1=1$ we have $B_k\to\infty$.
+Deleting the last term in \eqref{B} costs $o(1)$, whereas decreasing
+$B_k$ by a fixed factor multiplies the remaining sum asymptotically
+by the inverse factor to the power $\alpha$. Thus $B_{k-1}/B_k\to1$.
+Summing \eqref{char} with $u=w_i/B_k$ proves convergence to $L_1$.
+
+For $q<q'<\alpha$ and $0<|t|\le1$ the uniform bound
+\[
+ |1-\ph(ut)|\le C G(u)|t|^{q'}
+       \qquad(0<u\le G^{-1}(1))
+\]
+follows from \eqref{char} at $\pm1$ and Potter's bound for $G$,
+enlarging the constant away from zero. Telescoping the product of the
+characteristic functions gives
+$|1-\E e^{\ii t S_k/B_k}|\le C|t|^{q'}$. Integrating its real part
+against $t^{-1-q}\dd t$ on $(0,\infty)$, using the bound two above
+one, proves \eqref{moment} by the identity
+$\int_0^\infty (1-\cos(tv))t^{-1-q}\dd t=c_q |v|^q$.
+Finally $P_k\ge\Pp(\xi_1>0)^k$ for the zero boundary.
+\end{proof}
+
+For strictly stable innovations one can use $G(u)=u^\alpha$
+everywhere. Thus for observations of $L$ at increasing deterministic
+times $s_k$ with $s_1=1$, $s_k\to\infty$ and $s_{k+1}/s_k\to1$,
+the exponent relative to $\log s_k$ is $1-\rho$ and the conditioned
+path in relative time converges to the meander. Indeed
+$w_i=(s_i-s_{i-1})^{1/\alpha}$ with $s_0=0$ gives $B_k=s_k^{1/\alpha}$.
+For general innovations, if $w_i\ge1$, regular variation in \eqref{B}
+gives
+\begin{equation}\label{comp}
+ \log \sum_{i\le k} w_i^\alpha\sim\alpha\log B_k.
+\end{equation}
+Indeed $\sum (w_i/B_k)^{\alpha+\eps}\le C_\eps$ and
+$\sum (w_i/B_k)^{\alpha-\eps}\ge c_\eps$ for every small $\eps>0$.
+For example, weights $i^\gamma$ with $\gamma\ge0$ give survival
+$n^{-(1+\alpha\gamma)(1-\rho)+o(1)}$ above zero. The last half of the
+weights are comparable to the largest, so the negligibility hypothesis
+holds.
+
+
+\section{Application to autoregression}
+
+\begin{proof}[Proof of Theorem~\ref{ar}]
+Take any sequence of horizons $N\to\infty$ and coefficients $a\uparrow1$,
+with one coefficient per row. Multiplication of the recursion by
+$w_j=a^{1-j}$ gives
+\[
+ w_jX_j=ax+S_j,\qquad S_j=\sum_{i\le j}w_i\xi_i,\qquad
+ g_j=uw_j-ax .
+\]
+For any fixed $m$, the last $m$ weights up to a growing index $k$ are
+all at least $a^{m-1}w_k$. Thus $G(a^{m-1}w_k/B_k)\le1/m$.
+Letting $m\to\infty$ after the row limit gives $w_k/B_k\to0$.
+Proposition~\ref{weighted} applies and $g_k/B_k\to0$. The fixed-prefix
+survival probabilities stay positive since an innovation above a fixed
+small positive constant keeps every state above $u$ once it is at
+least $u$ and $a$ is close to one. Theorem~\ref{general} and
+\eqref{comp} prove the first equivalence in \eqref{two}. For the second
+use
+\[
+ \log T_n=\alpha(n-1)h+\log m_n,\qquad
+ m_n=\frac{1-e^{-\alpha n h}}{1-e^{-\alpha h}}\asymp n\wedge h^{-1}.
+\]
+
+For the finer scale put $C_n=B_n/w_n\to\infty$. We claim
+\begin{equation}\label{norm}
+ C_n\sim b_{\lfloor m_n\rfloor}.
+\end{equation}
+Indeed the definition of $B_n$ gives
+\[
+ \frac1{G(1/C_n)}=\sum_{j=0}^{n-1}
+       \frac{G(e^{-hj}/C_n)}{G(1/C_n)}\sim m_n .
+\]
+For $hj\le K$ the ratio is $(1+o(1))e^{-\alpha hj}$ uniformly, by
+regular variation. The remaining terms are bounded by
+$C e^{-\alpha hj/2}$ by Potter's bound. If there are any such terms
+with $K\ge1$, then $m_n\ge c/h$, so the relative tail is at most
+$C'e^{-\alpha K/2}$. This proves the equivalence and \eqref{norm}
+follows by \eqref{char} and monotonicity. Now \eqref{inv} at time one
+gives \eqref{end}. If $T_l/T_n\to v<\infty$, both $w_l/w_n$ and
+$m_l/m_n$ lie between one and a fixed constant. By \eqref{norm} and
+uniform regular variation of the norming sequence,
+\[
+ B_l/B_n\sim (w_l/w_n)(m_l/m_n)^{1/\alpha}
+             =(T_l/T_n)^{1/\alpha}.
+\]
+Use rows ending at $l$ in \eqref{ratio}.
+
+It remains to identify the exponential rate. Starting at $u$ the
+probabilities are supermultiplicative by monotonicity and the Markov
+property. They are positive for $a$ close to one by the same
+positive-step event. Hence the limit exists. For each fixed $x\ge u$
+and $a$ sufficiently close to one, a finite run of steps above the
+same positive constant takes the chain from $u$ to at least $x$ while
+surviving. Comparison in both directions proves equality of the rates.
+Along any $a\uparrow1$, choose $n=n(a)$ so large that
+$nh\ge h^{-1}$ and
+$|(-\log Q_n)/n-\Lambda(a)|\le h^2$. Equation~\eqref{two} now yields
+\eqref{rate}.
+\end{proof}
+
+\begin{corollary}\label{lamperti}
+Let $\lambda(s)=-\lim_{n\to\infty}n^{-1}\log
+\Pp(R_{js}>0,\ 1\le j\le n)$ for the stationary Lamperti process.
+Then $\lim_{s\downarrow0}\lambda(s)/s=1-\rho$.
+\end{corollary}
+\begin{proof}
+Stationarity and association of the sums of independent increments give
+existence by supermultiplicativity. By stationarity the observations
+may start at zero. They then have the signs of $L$ observed at
+the times $1,e^s,\ldots,T=e^{(n-1)s}$. Consider $s\downarrow0$
+with $ns\to\infty$. The probability is at least
+$\Pp(L_1\ge1) F((T-1)^{-1/\alpha})$ by continuous monitoring.
+For the opposite bound keep the first time and then repeatedly the first
+available time at least one unit beyond the last retained time. Write
+$t_j$ for the retained times. We have $t_j\ge j$,
+$t_{j+1}\le e^s(t_j+1)$, and the last time exceeds $T-1$.
+Thus each fixed $t_j$ stays bounded, the number retained diverges,
+and $t_{j+1}/t_j\to1$ along every growing prefix. Apply
+Proposition~\ref{weighted} and \eqref{log} with
+$B_j=t_j^{1/\alpha}$. The negative log probability is asymptotic to
+$(1-\rho)\log T$ by \eqref{exit}. Choosing $n$ large enough for each
+$s$ as in the preceding proof gives the claim.
+\end{proof}
+
+\section{The two moment thresholds}
+
+For the first example let $Z_1\ge1$ have tail $x^{-b}$ for $x\ge1$
+with $0<b<p$, and use independent copies of $L_1$ thereafter.
+Take $B_k=k^{1/\alpha}$ and $g_k=0$. Condition \eqref{prefix} holds,
+and \eqref{moment} holds for every $q<b$. Yet the probability of
+$Z_1\ge B_k$ followed by survival is at least $B_k^{-b}F(1)$ by
+scaling and continuous monitoring. Thus no exponent $q<p$ in the
+moment hypothesis can guarantee \eqref{log}.
+
+For the second example take standard Gaussian increments and add
+$\sqrt N$ to the first increment with probability $N^{-1/2}$,
+independently of the walk. Here $B_k=\sqrt k$, $g_k=0$,
+$\alpha=2$, $p=1$. The normalized first absolute moments are bounded
+and every growing prefix has the standard normal limit. For
+$k/N\to t\in(0,1]$, the Sparre Andersen formula on the unmodified event
+and Brownian scaling on the modified event give
+\[
+ \sqrt N P_k\longrightarrow (\pi t)^{-1/2}+F(1/\sqrt t).
+\]
+Indeed the former conditional probability is $4^{-k}\binom{2k}{k}$,
+and the latter is the probability of positivity on a mesh tending to
+zero for Brownian motion started at one. Since $F$ is strictly concave
+on $(0,\infty)$ for Brownian motion, the limit at $t=1/2$ is strictly
+less than $\sqrt2$ times its value at one. Thus \eqref{ratio} fails.
+Also given $A_N$ the modification has limiting probability
+$F(1)/(\pi^{-1/2}+F(1))>0$. On that event the first normalized value
+converges in probability to one, ruling out \eqref{inv} by continuity
+of the meander at zero. The critical moment controls the logarithmic
+rate but permits a macroscopic initial jump under conditioning.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+F.~Aurzada and C.~Baumgarten,
+\href{https://alea.impa.br/articles/v8/08-13.pdf}{Survival probabilities of weighted random walks},
+\emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{8} (2011), 235--258.
+
+\bibitem{CC}
+F.~Caravenna and L.~Chaumont,
+\href{https://doi.org/10.1214/07-AIHP119}{Invariance principles for random walks conditioned to stay positive},
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{44} (2008), 170--190.
+
+\bibitem{DSW}
+D.~Denisov, A.~Sakhanenko and V.~Wachtel,
+\href{https://doi.org/10.1214/17-AOP1248}{First-passage times for random walks with nonidentically distributed increments},
+\emph{Ann. Probab.} \textbf{46} (2018), 3313--3350.
+
+\bibitem{stable}
+D.~Denisov, A.~Sakhanenko and V.~Wachtel,
+\href{https://doi.org/10.1137/S0040585X97T989283}{First-passage times over moving boundaries for asymptotically stable walks},
+\emph{Theory Probab. Appl.} \textbf{63} (2019), 613--633.
+
+\bibitem{array}
+D.~Denisov, A.~Sakhanenko and V.~Wachtel,
+\href{https://doi.org/10.1007/978-3-030-83309-1_10}{First-passage times for random walks in the triangular array setting},
+in \emph{A Lifetime of Excursions Through Random Walks and L\'evy Processes},
+Birkh\"auser, 2021, 181--203.
+
+\bibitem{DS}
+R.~A.~Doney and M.~S.~Savov,
+\href{https://doi.org/10.1214/09-AOP479}{The asymptotic behavior of densities related to the supremum of a stable process},
+\emph{Ann. Probab.} \textbf{38} (2010), 316--326.
+
+\bibitem{MS}
+J.~R.~G.~Mendon\c ca and B.~Smii,
+\href{https://arxiv.org/abs/2608.17927v3}{Near-unit-root persistence of symmetric and asymmetric stable autoregressive sequences},
+preprint, \href{https://pdfs.assets.alphaxiv.org/2608.17927v3.pdf}{arXiv:2608.17927v3} (2026).
+\end{thebibliography}
+\end{document}
