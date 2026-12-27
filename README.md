@@ -22,7 +22,7 @@ The symmetric value is $\alpha/2$. Corollary 5.1 gives a direct proof of the equ
 - Theorem 2.1 treats independent triangular arrays with stable limits along every growing prefix. At the critical moment order $\alpha(1-\rho)$ it gives the logarithmic rate. A higher moment gives survival probability ratios and convergence of the conditioned path to a stable meander.
 - Proposition 4.1 applies this to deterministic weighted walks. Section 6 shows how a rare first increment can change the conditional limit while preserving the logarithmic rate.
 
-This is an AI-assisted, unrefereed proof. Independent checks of the conditioning argument, the critical moment bound and the passage to general attraction domains are welcome.
+This proof has not been peer reviewed. Independent checks of the conditioning argument, the critical moment bound and the passage to general attraction domains are welcome.
 
 Build with `latexmk -pdf Stable_Persistence.tex` using TeX Live.
 
